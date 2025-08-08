@@ -1,0 +1,38 @@
+package com.vmware.vim25;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlType;
+
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(
+   name = "UpgradeVmfsRequestType",
+   propOrder = {"_this", "vmfsPath"}
+)
+public class UpgradeVmfsRequestType {
+   @XmlElement(
+      required = true
+   )
+   protected ManagedObjectReference _this;
+   @XmlElement(
+      required = true
+   )
+   protected String vmfsPath;
+
+   public ManagedObjectReference getThis() {
+      return this._this;
+   }
+
+   public void setThis(ManagedObjectReference var1) {
+      this._this = var1;
+   }
+
+   public String getVmfsPath() {
+      return this.vmfsPath;
+   }
+
+   public void setVmfsPath(String var1) {
+      this.vmfsPath = var1;
+   }
+}

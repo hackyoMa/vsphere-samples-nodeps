@@ -1,0 +1,44 @@
+package com.vmware.vim25;
+
+import javax.xml.bind.annotation.XmlEnum;
+import javax.xml.bind.annotation.XmlEnumValue;
+import javax.xml.bind.annotation.XmlType;
+
+@XmlType(
+   name = "SharesLevel"
+)
+@XmlEnum
+public enum SharesLevel {
+   @XmlEnumValue("low")
+   LOW("low"),
+   @XmlEnumValue("normal")
+   NORMAL("normal"),
+   @XmlEnumValue("high")
+   HIGH("high"),
+   @XmlEnumValue("custom")
+   CUSTOM("custom");
+
+   private final String value;
+
+   private SharesLevel(String var3) {
+      this.value = var3;
+   }
+
+   public String value() {
+      return this.value;
+   }
+
+   public static SharesLevel fromValue(String var0) {
+      SharesLevel[] var1 = values();
+      int var2 = var1.length;
+
+      for(int var3 = 0; var3 < var2; ++var3) {
+         SharesLevel var4 = var1[var3];
+         if (var4.value.equals(var0)) {
+            return var4;
+         }
+      }
+
+      throw new IllegalArgumentException(var0);
+   }
+}

@@ -1,0 +1,23 @@
+package com.vmware.vapi.metadata.metamodel;
+
+import com.vmware.vapi.bindings.client.AsyncCallback;
+import com.vmware.vapi.bindings.client.InvocationConfig;
+import java.util.List;
+
+public interface Package extends com.vmware.vapi.bindings.Service, PackageTypes {
+   List<String> list();
+
+   List<String> list(InvocationConfig var1);
+
+   void list(AsyncCallback<List<String>> var1);
+
+   void list(AsyncCallback<List<String>> var1, InvocationConfig var2);
+
+   PackageInfo get(String var1);
+
+   PackageInfo get(String var1, InvocationConfig var2);
+
+   void get(String var1, AsyncCallback<PackageInfo> var2);
+
+   void get(String var1, AsyncCallback<PackageInfo> var2, InvocationConfig var3);
+}

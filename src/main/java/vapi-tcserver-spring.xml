@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans-2.5.xsd">
+
+   <bean id="protocolHandler"
+         class="com.vmware.vapi.protocol.server.rpc.http.impl.HttpServer">
+      <constructor-arg ref="${httpServer}" />
+   </bean>
+
+   <bean id ="httpThreadPool"
+         class="org.apache.catalina.core.StandardThreadExecutor">
+      <property name="name" value="HttpThreadPool" />
+      <property name="namePrefix" value="Test-vAPI-tcserver-" />
+      <property name="minSpareThreads" value="10" />
+      <property name="maxThreads" value="300" />
+      <property name="maxIdleTime" value="60000" />
+      <property name="maxQueueSize" value="50" />
+      <property name="prestartminSpareThreads" value="true" />
+      <property name="daemon" value="false" />
+   </bean>
+
+   <bean id="abstractServerBean" abstract="true"
+         class="com.vmware.vapi.protocol.server.rpc.http.impl.TcServer">
+      <property name="threadPool" ref="httpThreadPool" />
+      <property name="lifecycleListeners">
+         <list>
+         </list>
+      </property>
+   </bean>
+
+   <!-- TODO: is there a better way for conditional injection? -->
+   <bean id="httpOnlyServer" lazy-init="true" parent="abstractServerBean">
+      <property name="endpoints">
+         <list>
+            <ref bean="httpServerEndpoint"/>
+         </list>
+      </property>
+      <property name="services">
+         <list>
+            <ref bean="httpVapiService"/>
+         </list>
+      </property>
+   </bean>
+
+   <bean id="httpsOnlyServer" lazy-init="true" parent="abstractServerBean">
+      <property name="endpoints">
+         <list>
+            <ref bean="httpsServerEndpoint"/>
+         </list>
+      </property>
+      <property name="services">
+         <list>
+            <ref bean="httpsVapiService"/>
+         </list>
+      </property>
+   </bean>
+
+   <bean id="httpAndHttpsServer" lazy-init="true" parent="abstractServerBean">
+      <!--
+           TODO: this is not doing exactly what is supposed to do
+           - 2 services are registered at two different paths;
+           - 2 endpoints at two different ports (http and https)
+           - however both services are accessible via both endpoints
+           This is the normal/standard servlet container behavior;
+       -->
+      <property name="endpoints">
+         <list>
+            <ref bean="httpServerEndpoint"/>
+            <ref bean="httpsServerEndpoint"/>
+         </list>
+      </property>
+      <property name="services">
+         <list>
+            <ref bean="httpVapiService"/>
+            <ref bean="httpsVapiService"/>
+         </list>
+      </property>
+   </bean>
+
+   <!-- vAPI service/servlet -->
+   <bean id="vApiServlet"
+         class="com.vmware.vapi.protocol.server.rpc.http.impl.HttpStreamingServlet">
+      <constructor-arg ref="mediaTypeResolver" />
+   </bean>
+
+   <bean id="mediaTypeResolver"
+         class="com.vmware.vapi.protocol.server.rpc.http.impl.MediaTypeResolverImpl"
+         factory-method="newJsonResolver">
+      <constructor-arg ref="jsonProtocol" />
+   </bean>
+
+   <bean id="jsonProtocol"
+         class="com.vmware.vapi.protocol.server.msg.json.JsonServerConnection">
+      <constructor-arg index="0" ref="apiProvider" />
+      <constructor-arg index="1">
+         <list>
+            <!-- TODO: unconditionally injecting this processor
+                       w/out proper StsTrustChain would fail the
+                       processing of JSON requests with SAML tokens;
+                       commenting out for now;
+             -->
+            <!-- ref bean="jsonSignatureVerificator" / -->
+         </list>
+      </constructor-arg>
+   </bean>
+
+<!--
+   <bean id="jsonSignatureVerificator"
+         class="com.vmware.vapi.cis.authn.json.JsonSignatureVerificationProcessor">
+      <constructor-arg ref="stsTrustChain" />
+   </bean>
+-->
+   <!-- bean id="stsTrustChain" factory-method="loadFromKeystore"
+         class="com.vmware.vapi.dsig.json.StsTrustChain">
+      <constructor-arg value="/saml-keystore.jks" />
+      <constructor-arg value="" />
+      <constructor-arg value="sts" />
+   </bean -->
+<!--
+   <bean id="stsTrustChain"
+         class="com.vmware.vapi.dsig.json.DefaultStsTrustChain" />
+-->
+</beans>

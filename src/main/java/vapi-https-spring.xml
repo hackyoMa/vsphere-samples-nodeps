@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans-2.5.xsd">
+
+   <!-- HTTPS beans -->
+   <bean id="httpsServerEndpoint"
+         class="com.vmware.vapi.protocol.server.rpc.http.impl.HttpsEndpoint">
+      <constructor-arg value="${https.port}"/>
+      <property name="keyStorePath" value="${keystore.path}"/>
+      <property name="keyStorePassword" value="${keystore.password}"/>
+      <property name="keyPassword" value="${key.password}"/>
+      <property name="keyStoreType" value="jks"/>
+      <property name="maxIdleTime" value="360000"/>
+   </bean>
+
+   <bean id="httpsVapiService"
+         class="com.vmware.vapi.protocol.server.rpc.http.impl.ServiceImpl">
+      <property name="path" value="${https.path}" />
+      <property name="servlet" ref="vApiServlet" />
+   </bean>
+
+</beans>

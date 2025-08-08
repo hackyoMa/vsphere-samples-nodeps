@@ -1,0 +1,22 @@
+package com.vmware.vim25;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlType;
+
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(
+   name = "ClusterFailoverLevelAdmissionControlInfo",
+   propOrder = {"currentFailoverLevel"}
+)
+public class ClusterFailoverLevelAdmissionControlInfo extends ClusterDasAdmissionControlInfo {
+   protected int currentFailoverLevel;
+
+   public int getCurrentFailoverLevel() {
+      return this.currentFailoverLevel;
+   }
+
+   public void setCurrentFailoverLevel(int var1) {
+      this.currentFailoverLevel = var1;
+   }
+}

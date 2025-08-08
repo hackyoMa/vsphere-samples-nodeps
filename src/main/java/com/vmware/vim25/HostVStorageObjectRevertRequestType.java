@@ -1,0 +1,62 @@
+package com.vmware.vim25;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlType;
+
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(
+   name = "HostVStorageObjectRevertRequestType",
+   propOrder = {"_this", "id", "datastore", "snapshotId"}
+)
+public class HostVStorageObjectRevertRequestType {
+   @XmlElement(
+      required = true
+   )
+   protected ManagedObjectReference _this;
+   @XmlElement(
+      required = true
+   )
+   protected ID id;
+   @XmlElement(
+      required = true
+   )
+   protected ManagedObjectReference datastore;
+   @XmlElement(
+      required = true
+   )
+   protected ID snapshotId;
+
+   public ManagedObjectReference getThis() {
+      return this._this;
+   }
+
+   public void setThis(ManagedObjectReference var1) {
+      this._this = var1;
+   }
+
+   public ID getId() {
+      return this.id;
+   }
+
+   public void setId(ID var1) {
+      this.id = var1;
+   }
+
+   public ManagedObjectReference getDatastore() {
+      return this.datastore;
+   }
+
+   public void setDatastore(ManagedObjectReference var1) {
+      this.datastore = var1;
+   }
+
+   public ID getSnapshotId() {
+      return this.snapshotId;
+   }
+
+   public void setSnapshotId(ID var1) {
+      this.snapshotId = var1;
+   }
+}

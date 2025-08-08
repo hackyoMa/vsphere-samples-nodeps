@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans-2.5.xsd">
+
+   <!-- HTTP beans -->
+   <bean id="httpServerEndpoint"
+         class="com.vmware.vapi.protocol.server.rpc.http.impl.HttpEndpoint">
+      <constructor-arg value="${http.port}"/>
+      <property name="maxIdleTime" value="360000"/>
+   </bean>
+
+   <bean id="httpVapiService"
+         class="com.vmware.vapi.protocol.server.rpc.http.impl.ServiceImpl">
+      <property name="path" value="${http.path}" />
+      <property name="servlet" ref="vApiServlet" />
+   </bean>
+
+</beans>

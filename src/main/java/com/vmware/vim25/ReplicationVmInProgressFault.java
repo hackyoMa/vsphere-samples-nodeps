@@ -1,0 +1,38 @@
+package com.vmware.vim25;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlType;
+
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(
+   name = "ReplicationVmInProgressFault",
+   propOrder = {"requestedActivity", "inProgressActivity"}
+)
+public class ReplicationVmInProgressFault extends ReplicationVmFault {
+   @XmlElement(
+      required = true
+   )
+   protected String requestedActivity;
+   @XmlElement(
+      required = true
+   )
+   protected String inProgressActivity;
+
+   public String getRequestedActivity() {
+      return this.requestedActivity;
+   }
+
+   public void setRequestedActivity(String var1) {
+      this.requestedActivity = var1;
+   }
+
+   public String getInProgressActivity() {
+      return this.inProgressActivity;
+   }
+
+   public void setInProgressActivity(String var1) {
+      this.inProgressActivity = var1;
+   }
+}
